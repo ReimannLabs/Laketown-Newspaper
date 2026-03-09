@@ -1,17 +1,83 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Masthead from '../components/Masthead.astro';
+import Article from '../components/Article.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="The Esgaroth Echo - Late Autumn 2941">
+  <Masthead />
+  
+  <main class="news-grid">
+    <div class="lead-story">
+      <Article 
+        headline="THE DRAGON IS DEAD!" 
+        subhead="BARD THE BOWMAN STRIKES TRUE AS SMAUG THE TERRIBLE FALLS INTO LONG LAKE"
+        author="Faldric the Scribe"
+        location="Lake-town"
+        massive={true}
+        dropcap={true}
+      >
+        <p>It is with trembling hands and a heart still racing that this quill meets parchment. Smaug the Terrible, the wyrm who for decades haunted the memories of our elders and the dreams of our children, is no more! His vast and ruinous bulk now rests forever at the bottom of the Long Lake, his fires quenched in the dark waters.</p>
+        
+        <p>The terror began at dusk. We saw the glow in the north, a red dawn rising when the sun had already set. And then, the roar that shook the very timbers of Esgaroth. The beast had awoken in wrath, and his target was us.</p>
+        
+        <p>He descended like a storm of fire and soot. The heat was unbearable, the noise deafening. Houses catching like dry kindling, people screaming, the water hissing as burning wood struck its surface. All seemed lost. It was the end of Lake-town.</p>
+        
+        <p>Yet in our darkest hour, a singular hero arose. Bard the Bowman, descendant of Girion, Lord of Dale, stood firm while others broke and fled. As the dragon made a final, devastating swoop over our burning homes, its underbelly exposed, Bard drew the fabled Black Arrow.</p>
+        
+        <p>Guided, some say, by a thrush that spoke the ancient tongue, Bard aimed for the one vulnerable spot in the beast's impenetrable armor of scales and gems. The bowstring snapped, the arrow flew true, and struck deep into the hollow of the left breast. With an earth-shattering shriek, Smaug fell from the sky in ruin, crashing down upon the remains of our town.</p>
+      </Article>
+    </div>
+    
+    <div class="sidebar-story">
+      <div class="bordered-box">
+        <h4 class="mt-0 text-center" style="font-family: var(--font-sans); letter-spacing: 2px;"><i class="fa-solid fa-cloud-sun"></i> WEATHER</h4>
+        <p class="mb-0 text-center" style="font-style: italic; font-family: var(--font-serif); font-size: 1.2rem;">Unseasonably fiery.<br/>Ash fall expected through the week. Winds blowing west from the Lonely Mountain.</p>
+      </div>
+      
+      <Article
+        headline="Town Coffer Missing!"
+        author="Nori, Watchman"
+      >
+        <p>In the chaos of the dragon's assault, reports confirm that the Master of Lake-town has fled at the first sign of fire, and worse, the main town coffer is empty!</p>
+        <p>Witnesses state he was seen commandeering the largest gilded boat, heavily laden, making for the western shores while our town burned.</p>
+        <p>"It is a disgrace," says Gilda, a local fisherwoman. "While Bard stood with his bow, our 'Master' ran with our gold."</p>
+      </Article>
+      
+      <div class="divider-horizontal"></div>
+      
+      <div class="image-container">
+        <!-- Using a placeholder image that looks like a fiery lake/ruin, processed with CSS styling -->
+        <img src="https://images.unsplash.com/photo-1542178432-52211bb7ce3e?auto=format&fit=crop&q=80&w=400&h=300" alt="Lake inferno" />
+        <div class="image-caption">Flames consume the Great Hall on the Long Lake</div>
+      </div>
+    </div>
+    
+    <div class="bottom-stories">
+      <Article
+        headline="Elvenking Thranduil Marches South"
+        author="Elrond's Scouts"
+        location="Mirkwood Borders"
+      >
+        <p>Word has reached the survivors on the shores that the Elvenking Thranduil has rallied his forces and is marching toward the Lonely Mountain.</p>
+        <p>While some hope his host brings much-needed relief and wood for shelter, others eye the elven host with suspicion. Are they here for aid, or do they seek the unguarded treasure of Erebor for themselves?</p>
+      </Article>
+      
+      <Article
+        headline="Refugees Seek Shelter in Ruins of Dale"
+      >
+        <p>The destruction of Esgaroth has left thousands homeless on the cold shores. Bard the Bowman, now organizing the survivors, has commanded a march north to the ancient ruins of Dale.</p>
+        <p>"We cannot stay here without walls or roofs. Winter comes fast upon us. We must build where the stone still stands," Bard announced.</p>
+        <p>The journey is perilous, and supplies are scarce, but hope, kindled by the dragon's death, pushes the people forward.</p>
+      </Article>
+      
+      <Article
+        headline="Dwarves Under the Mountain Alive?"
+        subhead="Thorin Oakenshield's Fate Unknown"
+      >
+        <p>What of the Company of Thorin Oakenshield? It was their disturbance that brought the dragon upon us. Did the beast slay them in the deep, or have they survived?</p>
+        <p>The gates of Erebor are barricaded. No sound comes from within save the ravens that circle the peak. If they live, they sit upon a hoard of unmatched wealth, while the people who suffered the dragon's wrath freeze at their doorstep.</p>
+      </Article>
+    </div>
+  </main>
+</Layout>

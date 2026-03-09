@@ -1,0 +1,30 @@
+---
+interface Props {
+  headline: string;
+  subhead?: string;
+  author?: string;
+  location?: string;
+  dropcap?: boolean;
+  massive?: boolean;
+  class?: string;
+}
+
+const { headline, subhead, author, location, dropcap = false, massive = false, class: className = '' } = Astro.props;
+---
+
+<article class={`article ${className}`}>
+  <h2 class={`article-headline ${massive ? 'massive' : ''}`}>{headline}</h2>
+  
+  {subhead && <h3 class="article-subhead">{subhead}</h3>}
+  
+  {(author || location) && (
+    <div class="article-meta">
+      {location && <span><i class="fa-solid fa-location-dot"></i> {location}</span>}
+      {author && <span class="author">By {author}</span>}
+    </div>
+  )}
+
+  <div class={`article-content ${dropcap ? 'drop-cap' : ''}`}>
+    <slot />
+  </div>
+</article>
